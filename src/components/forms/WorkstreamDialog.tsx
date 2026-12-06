@@ -12,6 +12,7 @@ interface Props {
 }
 
 const COLORS = [
+  { value: 'bg-[#6B8AFF]', label: 'Azul Fluxor' },
   { value: 'bg-blue-500', label: 'Azul' },
   { value: 'bg-green-500', label: 'Verde' },
   { value: 'bg-amber-500', label: 'Âmbar' },
