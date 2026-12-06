@@ -9,16 +9,21 @@ import {
   FolderOpen,
   Settings,
   Menu,
-  Building2,
 } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 
+type NavItem = {
+  href: string
+  label: string
+  icon?: typeof LayoutDashboard
+  wordmark?: boolean
+}
 
-const navItems = [
+const navItems: NavItem[] = [
   { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/fluxor', icon: Building2, label: 'Fluxor' },
+  { href: '/fluxor', label: 'Fluxor', wordmark: true },
   { href: '/backlog', icon: ListTodo, label: 'Backlog' },
   { href: '/delegacoes', icon: Users, label: 'Delegações' },
   { href: '/riscos', icon: AlertTriangle, label: 'Riscos' },
@@ -36,15 +41,27 @@ function NavContent() {
       {navItems.map((item) => {
         const Icon = item.icon
         const isActive = location.pathname === item.href
-        const isFluxor = item.href === '/fluxor'
         return (
           <Link key={item.href} to={item.href}>
             <Button
               variant={isActive ? 'default' : 'ghost'}
               className="w-full justify-start gap-3"
             >
-              <Icon className={`h-5 w-5 ${isFluxor && !isActive ? 'text-orange-600' : ''}`} />
-              <span>{item.label}</span>
+              {item.wordmark ? (
+                // Fluxor: em vez do ícone genérico Building2 em laranja, o
+                // nome FLUXOR como no topo da imagem da marca (letras
+                // espaçadas, X em #6B8AFF), em azul #6B8AFF. O wordmark
+                // substitui ícone + rótulo: cabe no botão em text-sm com
+                // tracking 0.3em, sem duplicar "FLUXOR Fluxor".
+                <span className="text-sm font-bold tracking-[0.3em] text-[#6B8AFF]">
+                  FLU<span className="text-[#6B8AFF]">X</span>OR
+                </span>
+              ) : (
+                <>
+                  {Icon && <Icon className="h-5 w-5" />}
+                  <span>{item.label}</span>
+                </>
+              )}
             </Button>
           </Link>
         )
