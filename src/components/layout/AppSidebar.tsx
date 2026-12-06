@@ -9,6 +9,7 @@ import {
   FolderOpen,
   Settings,
   Menu,
+  Building2,
 } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
@@ -17,6 +18,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 
 const navItems = [
   { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/fluxor', icon: Building2, label: 'Fluxor' },
   { href: '/backlog', icon: ListTodo, label: 'Backlog' },
   { href: '/delegacoes', icon: Users, label: 'Delegações' },
   { href: '/riscos', icon: AlertTriangle, label: 'Riscos' },
@@ -34,13 +36,14 @@ function NavContent() {
       {navItems.map((item) => {
         const Icon = item.icon
         const isActive = location.pathname === item.href
+        const isFluxor = item.href === '/fluxor'
         return (
           <Link key={item.href} to={item.href}>
             <Button
               variant={isActive ? 'default' : 'ghost'}
               className="w-full justify-start gap-3"
             >
-              <Icon className="h-5 w-5" />
+              <Icon className={`h-5 w-5 ${isFluxor && !isActive ? 'text-orange-600' : ''}`} />
               <span>{item.label}</span>
             </Button>
           </Link>

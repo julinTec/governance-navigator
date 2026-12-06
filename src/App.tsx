@@ -11,6 +11,7 @@ import { Reunioes } from '@/pages/Reunioes'
 import { FollowUps } from '@/pages/FollowUps'
 import { Configuracoes } from '@/pages/Configuracoes'
 import { Materiais } from '@/pages/Materiais'
+import { Fluxor } from '@/pages/Fluxor'
 import { NotFound } from '@/pages/NotFound'
 import { PreferencesProvider, usePreferences } from '@/contexts/PreferencesContext'
 import { Toaster } from 'sonner'
@@ -47,6 +48,7 @@ function App() {
               <Route element={<AppLayout><Reunioes /></AppLayout>} path="/reunioes" />
               <Route element={<AppLayout><FollowUps /></AppLayout>} path="/follow-ups" />
               <Route element={<AppLayout><Materiais /></AppLayout>} path="/materiais" />
+              <Route element={<AppLayout><Fluxor /></AppLayout>} path="/fluxor" />
               <Route element={<AppLayout><Configuracoes /></AppLayout>} path="/configuracoes" />
               <Route element={<NotFound />} path="*" />
             </Routes>
