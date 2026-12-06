@@ -92,6 +92,7 @@ export function DemandForm() {
                   <SelectItem value="processos">Processos Administrativos</SelectItem>
                   <SelectItem value="orcamento">Orçamento e Finanças</SelectItem>
                   <SelectItem value="pessoas">Gestão de Pessoas</SelectItem>
+                  <SelectItem value="fluxor">Fluxor</SelectItem>
                 </SelectContent>
               </Select>
             </div>
