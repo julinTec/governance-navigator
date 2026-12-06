@@ -28,6 +28,9 @@ import type { Demand } from '@/types'
 
 // Frente da Fluxor no banco (tabela workstreams, criada via API em 06/12/2026).
 // O campo workstream das demandas é texto livre, por isso a comparação usa trim().
+// Identidade visual da Fluxor (imagem de referência do Julio): fundo #0B0C11,
+// texto #FFFFFF, azul #6B8AFF, texto secundário #9AA0AE. A cor da frente no
+// banco continua bg-orange-100 — não foi alterada nesta tarefa.
 export const FLUXOR_WORKSTREAM = 'Fluxor'
 
 export function Fluxor() {
@@ -92,25 +95,27 @@ export function Fluxor() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6 text-white">
       {/* Header */}
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div className="flex items-start gap-3">
-          <div className="p-3 rounded-lg bg-orange-100 text-orange-800">
+          <div className="p-3 rounded-lg bg-[#6B8AFF]/15 text-[#6B8AFF]">
             <Building2 className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold">Fluxor</h1>
+            <h1 className="text-3xl font-bold tracking-[0.2em]">
+              FLU<span className="text-[#6B8AFF]">X</span>OR
+            </h1>
             <p className="text-muted-foreground">
               Empresa de tecnologia — área separada do TJCE. Frente{' '}
-              <Badge className="bg-orange-100 text-orange-800 border-orange-300">
+              <Badge className="bg-[#6B8AFF]/15 text-[#6B8AFF] border-[#6B8AFF]/40">
                 Fluxor
               </Badge>{' '}
               · {fluxorDemands.length} demanda(s)
             </p>
           </div>
         </div>
-        <Button className="gap-2 bg-orange-600 hover:bg-orange-700" onClick={() => setEditing(newFluxorDemand)}>
+        <Button className="gap-2 bg-[#6B8AFF] text-[#0B0C11] hover:bg-[#829CFF]" onClick={() => setEditing(newFluxorDemand)}>
           <Plus className="h-4 w-4" />
           Nova Demanda Fluxor
         </Button>
@@ -149,8 +154,8 @@ export function Fluxor() {
       </div>
 
       {/* Limite do modelo, explícito na tela */}
-      <Card className="p-4 border-orange-200 bg-orange-50">
-        <p className="text-sm text-orange-900">
+      <Card className="p-4 border-[#6B8AFF]/30 bg-[#6B8AFF]/10">
+        <p className="text-sm text-white/90">
           Delegações ({openDelegations.length} abertas) e follow-ups (
           {openFollowUps.length} abertos) aparecem aqui só em contagem geral:
           delegações, follow-ups e reuniões não têm campo de frente no modelo

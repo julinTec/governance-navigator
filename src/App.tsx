@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider, MutationCache, QueryCache } from '@ta
 import { toast } from 'sonner'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { FluxorLayout } from '@/components/layout/FluxorLayout'
 import { Dashboard } from '@/pages/Dashboard'
 import { Backlog } from '@/pages/Backlog'
 import { Delegacoes } from '@/pages/Delegacoes'
@@ -48,7 +49,7 @@ function App() {
               <Route element={<AppLayout><Reunioes /></AppLayout>} path="/reunioes" />
               <Route element={<AppLayout><FollowUps /></AppLayout>} path="/follow-ups" />
               <Route element={<AppLayout><Materiais /></AppLayout>} path="/materiais" />
-              <Route element={<AppLayout><Fluxor /></AppLayout>} path="/fluxor" />
+              <Route element={<FluxorLayout><Fluxor /></FluxorLayout>} path="/fluxor" />
               <Route element={<AppLayout><Configuracoes /></AppLayout>} path="/configuracoes" />
               <Route element={<NotFound />} path="*" />
             </Routes>
